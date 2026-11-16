@@ -1,0 +1,18 @@
+[
+    {
+        "id":1,
+        "nombre": "Unidad Regional Norte",
+        "ubicacion": "Los Mochis",
+        "coordenadas": "25.81453236114013, -108.98087332909492",
+        "imagen": "lib/assets/unnidad_norte.jpeg"
+        
+    },
+    {
+        "id":2,
+        "nombre": "Unidad Regional Centro Norte",
+        "ubicacion": "Guasave",
+        "coordenadas": "25.544618548290714, -108.48246842645648",
+        "imagen": "lib/assets/centro_norte.jpg"
+
+    }
+]
