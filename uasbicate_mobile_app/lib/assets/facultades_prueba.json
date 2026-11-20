@@ -1,0 +1,23 @@
+[
+    {
+        "id":1,
+        "nombre": "Facultad de Ingenieria Mochis",
+        "descripcion":"Unidad academica enfocada al estudio de distintas areas de la ingenieria",
+        "domicilio":"Fuentes de Poseidon, Sin Nombre, 81210 Los Mochis, Sin.",
+        "ubicacion": "Los Mochis",
+        "coordenadas": "25.81476147031849, -108.9799299090965",
+        "imagen": "https://fim.uas.edu.mx/files/img/LOGOS/LOGO_FIM.png",
+        "tipo":"facultad"
+        
+    },
+    {
+        "id":2,
+        "nombre": "Facultad de Enfermería Mochis",
+        "descripcion":"Universidad autonoma de Sinaloa Unidad Regional Norte Los Mochis",
+        "domicilio":"Fuentes de Poseidon, Sin Nombre, 81356 Los Mochis, Sin.",
+        "ubicacion": "Guasave",
+        "coordenadas": "25.815915670241296, -108.97888294452646",
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaOkNzQ-HyekRFylHfgw-evFudJLQNeav4pXAJkerpydG-2k5qF7psnIY&s=10",
+        "tipo":"locacion"
+    }
+]
