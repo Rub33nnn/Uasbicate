@@ -1,0 +1,23 @@
+[
+    {
+        "id":1,
+        "nombre": "Aulas 1-9",
+        "descripcion":"",
+        "domicilio":"Fuentes de Poseidon, Sin Nombre, 81210 Los Mochis, Sin.",
+        "ubicacion": "Edificio B1",
+        "coordenadas": "25.815012927878886, -108.9797528565471",
+        "tipo":"grupo"
+        
+    },
+    {
+        "id":2,
+        "nombre": "Cafetería",
+        "descripcion":"Universidad autonoma de Sinaloa Unidad Regional Norte Los Mochis",
+        "domicilio":"Fuentes de Poseidon, Sin Nombre, 81356 Los Mochis, Sin.",
+        "ubicacion": "Guasave",
+        "coordenadas": "25.814555094607602, -108.98045186871767",
+        "horarios": "8:00 - 15:00",
+        "encargado": "Juan Perez",
+        "tipo":"locacion"
+    }
+]

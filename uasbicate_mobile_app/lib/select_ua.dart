@@ -13,13 +13,13 @@ class Listview_UA extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'UASbicate',
+          'UbiUAS',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         shape: Border(
           bottom: BorderSide(
-            color: Color.fromARGB(255, 133, 100, 13), // Color del borde
-            width: 2.0,         // Grosor del borde
+            color: Color.fromARGB(255, 133, 100, 13),
+            width: 2.0,
           ),
         ),
         centerTitle: true,
@@ -54,7 +54,7 @@ class Listview_UA extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     minVerticalPadding: 5,
                     minTileHeight: 5,
-                    leading: Image.asset( //Esto va a cambiar a imagen de la web cuando hagamos el web service
+                    leading: Image.network( //Esto va a cambiar a imagen de la web cuando hagamos el web service
                       '${showData[index]['imagen']}',
                       width: 60,
                       height: 60,
@@ -83,6 +83,8 @@ class Listview_UA extends StatelessWidget {
                             datosUbicacion: showData[index]["ubicacion"],
                             datosCoords: showData[index]["coordenadas"],
                             datosImage: showData[index]['imagen'],
+                            datosdescr: showData[index]['descripcion'],
+                            datosDom: showData[index]['domicilio'],
                           ),
                           transitionsBuilder: (context, animation, secondaryAnimation, child) {
                             return FadeTransition(

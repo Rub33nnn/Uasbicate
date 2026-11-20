@@ -2,17 +2,21 @@
     {
         "id":1,
         "nombre": "Unidad Regional Norte",
+        "descripcion":"Universidad autonoma de Sinaloa Unidad Regional Norte Los Mochis",
+        "domicilio":"Fuentes de Poseidon, Sin Nombre, 81356 Los Mochis, Sin.",
         "ubicacion": "Los Mochis",
         "coordenadas": "25.81453236114013, -108.98087332909492",
-        "imagen": "lib/assets/unnidad_norte.jpeg"
+        "imagen": "https://www.meganoticias.mx/uploads/noticias/cesar-parra-asume-la-vicerrectoria-de-la-uas-zona-norte-380538.jpeg"
         
     },
     {
         "id":2,
         "nombre": "Unidad Regional Centro Norte",
+        "descripcion":"Universidad autonoma de Sinaloa Unidad Regional Norte Los Mochis",
+        "domicilio":"Fuentes de Poseidon, Sin Nombre, 81356 Los Mochis, Sin.",
         "ubicacion": "Guasave",
         "coordenadas": "25.544618548290714, -108.48246842645648",
-        "imagen": "lib/assets/centro_norte.jpg"
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHsWB7fAEUl371mJ04HTJkODIN8bk6AQeg23KqDpZuOk2C5k2CxT57DzE&s=10"
 
     }
 ]
