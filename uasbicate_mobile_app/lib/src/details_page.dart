@@ -37,7 +37,7 @@ class _DetailsPageState extends State<DetailsPage> {
   String jsonaabrir =
       'lib/assets/facultades_prueba.json'; //json que se va a abrir
   bool mostrarlista = true; //Define si se va a abrir una lista
-  double tamanoimagen = 400;
+  double tamanoimagen = 100;
   final DraggableScrollableController sheetcontrole =
       DraggableScrollableController();
 
@@ -127,52 +127,79 @@ class _DetailsPageState extends State<DetailsPage> {
 
                     //Informacion de la seleccion
                     Container(
-                      clipBehavior: Clip.antiAlias,
                       padding: EdgeInsets.all(5),
+                      
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        //border: Border.all(color: Color.fromARGB(255, 133, 100, 13), width: 2)
+                        color: Color.fromARGB(255, 30, 41, 57),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: Color.fromARGB(255, 68, 68, 68), width: 1),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color.fromARGB(255, 0, 0, 0).withValues(alpha: 0.5),
+                            spreadRadius: 0,
+                            blurRadius: 7,
+                            offset: Offset(0, 0),
+                          )
+                        ]
                       ),
                       child: Expanded(
-                        child: Column(
+                        child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          
                           children: [
-                            Text(
-                              textAlign: TextAlign.start,
-                              widget.datosName,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
-                            ),
-                            Text(
-                              textAlign: TextAlign.start,
-                              widget.datosDom ?? widget.datosdescr,
-                              style: TextStyle(
-                                color: Color.fromARGB(255, 96, 103, 129),
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
-                            ),
-                            SizedBox(height: 15),
                             if (widget.datosImage != null)
-                              Center(
-                                child: Container(
-                                  clipBehavior: Clip.antiAlias,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Image.network(
-                                    widget.datosImage,
-                                    width: tamanoimagen,
+                              Expanded(
+                                flex: 1,
+                                child: Center(
+                                  child: Container(
+                                    padding: EdgeInsets.all(0),
+                                    clipBehavior: Clip.antiAlias,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Image.network(
+                                      widget.datosImage,
+                                      
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),
+                            Expanded(
+                              flex: 2,
+                              child: Container(
+                                padding: EdgeInsets.only(left: 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                      Text(
+                                      textAlign: TextAlign.start,
+                                      widget.datosName ?? '', 
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 2,
+                                    ),
+                                    Text(
+                                      textAlign: TextAlign.start,
+                                      widget.datosDom ?? widget.datosdescr ?? widget.datosUbicacion ?? '',
+                                      style: TextStyle(
+                                        color: Color.fromARGB(255, 96, 103, 129),
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 2,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 15),
+                            
                           ],
                         ),
                       ),
@@ -302,9 +329,11 @@ class _DetailsPageState extends State<DetailsPage> {
     setState(() {
       widget.datosName = showData["nombre"];
       widget.datosImage = showData["imagen"];
-      widget.datosDom = showData["descripcion"];
+      widget.datosDom = showData["domicilio"];
       widget.datoEncargado = showData["encargado"];
       widget.datoHorario = showData["horarios"];
+      widget.datosdescr = showData["descripcion"];
+      widget.datosUbicacion = showData["ubicacion"];
 
       tamanoimagen = 100;
 

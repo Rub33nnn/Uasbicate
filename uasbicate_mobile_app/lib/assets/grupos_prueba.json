@@ -18,7 +18,7 @@
     {
         "id":3,
         "nombre": "Aulas 12-18",
-        "descripcion":"Aulas de la facultad de ingenieria Mochis",
+       
         "ubicacion": "Edificio B3",
         "coordenadas": "25.814616243002042, -108.97998979828449",
         "tipo":"locacion"
