@@ -61,11 +61,11 @@ class TileListSeleccion extends StatelessWidget {
           size: 40,
         ),
         title: Text(
-          datoNom!,
+          datoNom ?? '',
           style: TextStyle(color: Colors.white),
         ),
         subtitle: Text(
-          dataDescr!,
+          dataDescr ?? datoUbi ?? '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(color: Color.fromARGB(255, 96, 103, 129)),

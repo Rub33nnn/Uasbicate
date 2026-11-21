@@ -1,0 +1,27 @@
+[
+    {
+        "id":1,
+        "nombre": "Aulas 1-6",
+        "ubicacion": "Edificio B1",
+        "coordenadas": "25.815012927878886, -108.9797528565471",
+        "tipo":"locacion"
+        
+    },
+    {
+        "id":2,
+        "nombre": "Aulas 7-11",
+        "ubicacion": "Edificio B2",
+        "coordenadas": "25.814810613735997, -108.97986373446756",
+        "tipo":"locacion"
+        
+    },
+    {
+        "id":3,
+        "nombre": "Aulas 12-18",
+        "descripcion":"Aulas de la facultad de ingenieria Mochis",
+        "ubicacion": "Edificio B3",
+        "coordenadas": "25.814616243002042, -108.97998979828449",
+        "tipo":"locacion"
+        
+    }
+]

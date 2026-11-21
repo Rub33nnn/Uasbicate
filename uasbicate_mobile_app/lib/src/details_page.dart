@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:uasbicate_mobile_app/src/facultad_tile.dart';
 import 'package:uasbicate_mobile_app/src/map_component.dart';
@@ -11,6 +12,9 @@ class DetailsPage extends StatefulWidget {
   var datosImage;
   var datosdescr;
   var datosDom;
+  var datosPolygon;
+  var datoEncargado;
+  var datoHorario;
 
   DetailsPage({
     this.datosName,
@@ -19,6 +23,9 @@ class DetailsPage extends StatefulWidget {
     this.datosCoords,
     this.datosdescr,
     this.datosDom,
+    this.datosPolygon,
+    this.datoEncargado,
+    this.datoHorario,
   });
 
   @override
@@ -26,19 +33,20 @@ class DetailsPage extends StatefulWidget {
 }
 
 class _DetailsPageState extends State<DetailsPage> {
-  //Estado inicial de las variables  
-  String jsonaabrir = 'lib/assets/facultades_prueba.json'; //json que se va a abrir
+  //Estado inicial de las variables
+  String jsonaabrir =
+      'lib/assets/facultades_prueba.json'; //json que se va a abrir
   bool mostrarlista = true; //Define si se va a abrir una lista
   double tamanoimagen = 400;
-  final DraggableScrollableController sheetcontrole = DraggableScrollableController();
+  final DraggableScrollableController sheetcontrole =
+      DraggableScrollableController();
 
   //Controladores iniciales del mapa
   late String coordsActual;
   late String nombreActual;
   late double zoomActual;
- 
-  @override
 
+  @override
   @override
   void initState() {
     super.initState();
@@ -46,6 +54,7 @@ class _DetailsPageState extends State<DetailsPage> {
     nombreActual = widget.datosName;
     zoomActual = 16;
   }
+
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -70,7 +79,12 @@ class _DetailsPageState extends State<DetailsPage> {
           Container(
             color: Color.fromARGB(255, 38, 41, 54),
             child: Center(
-              child: MapComponent(coords: coordsActual, nombre: nombreActual, zoom: zoomActual,),
+              child: MapComponent(
+                coords: coordsActual,
+                nombre: nombreActual,
+                zoom: zoomActual,
+                polygon: widget.datosPolygon,
+              ),
             ),
           ),
 
@@ -136,7 +150,7 @@ class _DetailsPageState extends State<DetailsPage> {
                             ),
                             Text(
                               textAlign: TextAlign.start,
-                              widget.datosDom,
+                              widget.datosDom ?? widget.datosdescr,
                               style: TextStyle(
                                 color: Color.fromARGB(255, 96, 103, 129),
                                 fontSize: 15,
@@ -146,52 +160,113 @@ class _DetailsPageState extends State<DetailsPage> {
                               maxLines: 2,
                             ),
                             SizedBox(height: 15),
+                            if (widget.datosImage != null)
                               Center(
                                 child: Container(
                                   clipBehavior: Clip.antiAlias,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(20),
                                   ),
-                                  child: Image.network(widget.datosImage, width: tamanoimagen),
+                                  child: Image.network(
+                                    widget.datosImage,
+                                    width: tamanoimagen,
+                                  ),
                                 ),
-                              )
+                              ),
                           ],
                         ),
                       ),
                     ),
+                    //Si la seleccion tiene informacion sobre encargado u horarios o la mostraremos
+                    if (widget.datoEncargado != null ||
+                        widget.datoHorario != null)
+                      Row(
+                        children: [
+                          if (widget.datoEncargado != null)
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.45,
+                              child: Text(
+                                textAlign: TextAlign.start,
+                                'Encargado: ${widget.datoEncargado ?? ''} ',
+                                style: TextStyle(
+                                  color: Color.fromARGB(255, 96, 103, 129),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
+                              ),
+                            ),
+                          
+                          if (widget.datoHorario != null)
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.45,
+                            child: Text(
+                              textAlign: TextAlign.end,
+                              'Horario de atencion: ${widget.datoHorario ?? ''} ',
+                              style: TextStyle(
+                                color: Color.fromARGB(255, 96, 103, 129),
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                            ),
+                          ),
+                        ],
+                      ),
+
                     SizedBox(height: 10),
                     //Lista de elementos
                     if (mostrarlista)
-                    FutureBuilder(
-                      future: DefaultAssetBundle.of(context)
-                          .loadString(jsonaabrir),
-                      initialData: [],
-                      builder: (BuildContext context, AsyncSnapshot snapshot) {
-                        var showData = json.decode(snapshot.data.toString());
-                        return Column(
-                          children: List.generate(showData.length, (index) {
-                            return Padding(
-                              padding: EdgeInsetsGeometry.only(bottom: 10),
-                              child: TileListSeleccion(
-                                datoNom: showData[index]["nombre"],
-                                dataDescr: showData[index]["descripcion"],
-                                datoImg: showData[index]["imagen"],
-                                datoUbi: showData[index]["ubicacion"],
-                                datocoord: showData[index]["coordenadas"],
-                                datodom: showData[index]["domicilio"],
-                                
-                                onTap: (){
-                                  print("Seleccionams: ${showData[index]['nombre']}");
-                                  
-                                  //Actualizamos el componente con la nueva info
-                                  actualizarlista(showData[index]);
-                                },
-                              ),
-                            );
-                          }),
-                        );
-                      },
-                    ),
+                      FutureBuilder(
+                        future: DefaultAssetBundle.of(context)
+                            .loadString(jsonaabrir),
+                        initialData: [],
+                        builder:
+                            (BuildContext context, AsyncSnapshot snapshot) {
+                              var showData = json.decode(
+                                snapshot.data.toString(),
+                              );
+                              return Column(
+                                children: List.generate(showData.length, (
+                                  index,
+                                ) {
+                                  return Padding(
+                                    padding: EdgeInsetsGeometry.only(
+                                      bottom: 10,
+                                    ),
+                                    child: TileListSeleccion(
+                                      datoNom: showData[index]["nombre"],
+                                      dataDescr: showData[index]["descripcion"],
+                                      datoImg: showData[index]["imagen"],
+                                      datoUbi: showData[index]["ubicacion"],
+                                      datocoord: showData[index]["coordenadas"],
+                                      datodom: showData[index]["domicilio"],
+
+                                      onTap: () {
+                                        //Actualizamos el componente con la nueva info
+                                        if (showData[index]['tipo'] ==
+                                                'grupo' ||
+                                            (showData[index]['tipo'] ==
+                                                'facultad')) {
+                                          actualizarlista(showData[index]);
+                                        } else {
+                                          actualizarinfo(showData[index]);
+                                        }
+                                        //Si hay area deibujaremos un poligono
+                                        print(showData[index]);
+
+                                        if (showData[index]["area"] != null) {
+                                          dibujarMapa(showData[index]["area"]);
+                                        }
+                                      },
+                                    ),
+                                  );
+                                }),
+                              );
+                            },
+                      ),
                   ],
                 ),
               );
@@ -201,49 +276,58 @@ class _DetailsPageState extends State<DetailsPage> {
       ),
     );
   }
-  cambiarinfo(dyn){
-    
+
+  //Esta funcion creará nuevamente la lista
+  void actualizarlista(dynamic showData) {
+    if (showData['coordenadas'] != null) {
+      bajarDragableScroll();
+    }
+
     setState(() {
-      widget.datosName = "Cambioooo";
+      if (showData['tipo'] == 'facultad') {
+        jsonaabrir = 'lib/assets/areas_prueba.json';
+      } else if (showData['tipo'] == 'grupo') {
+        jsonaabrir = 'lib/assets/grupos_prueba.json';
+      }
+    });
+
+    //Actualizamos la info de la cabecera
+    actualizarinfo(showData);
+  }
+
+  void actualizarinfo(dynamic showData) async {
+    if (showData['coordenadas'] != null) {
+      bajarDragableScroll();
+    }
+    setState(() {
+      widget.datosName = showData["nombre"];
+      widget.datosImage = showData["imagen"];
+      widget.datosDom = showData["descripcion"];
+      widget.datoEncargado = showData["encargado"];
+      widget.datoHorario = showData["horarios"];
+
+      tamanoimagen = 100;
+
+      if (showData['coordenadas'] != null) {
+        coordsActual = showData['coordenadas'];
+        nombreActual = showData['nombre'];
+        zoomActual = 18;
+      }
     });
   }
 
-  //Esta funcion creará nuevamente la lista
-  actualizarlista(dynamic showData) {
+  void bajarDragableScroll() {
     sheetcontrole.animateTo(
       0.5,
       duration: Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
+  }
+
+  void dibujarMapa(dynamic area) {
+    print(area);
     setState(() {
-      jsonaabrir = 'lib/assets/areas_prueba.json';
+      widget.datosPolygon = area;
     });
-
-    //Actualizamos la info de la cabecera
-    actualizarinfo(showData);
-
   }
-
-  actualizarinfo(dynamic showData) async {
-    setState(() {
-      widget.datosName = showData["nombre"];
-      widget.datosImage = showData["imagen"];
-      widget.datosDom = showData["descripcion"];
-      tamanoimagen = 100;
-
-      if(showData['coordenadas']!= null){
-        coordsActual = showData['coordenadas'];
-        nombreActual = showData['nombre'];
-        zoomActual = 18;
-        
-      }
-    });
-    
-  }
-
-  dibujarMapa(){
-
-  }
-
- 
 }
