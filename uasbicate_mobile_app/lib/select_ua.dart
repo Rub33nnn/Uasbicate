@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:uasbicate_mobile_app/src/splash_screen.dart';
 
 import 'src/details_page.dart';
 
@@ -78,7 +79,7 @@ class Listview_UA extends StatelessWidget {
                         PageRouteBuilder(
                           transitionDuration: Duration(milliseconds: 200),
                           reverseTransitionDuration: Duration(microseconds: 200),
-                          pageBuilder: (context, animation, secondaryAnimation) => DetailsPage(
+                          pageBuilder: (context, animation, secondaryAnimation) => SplashScreen(
                             datosName: showData[index]["nombre"],
                             datosUbicacion: showData[index]["ubicacion"],
                             datosCoords: showData[index]["coordenadas"],
