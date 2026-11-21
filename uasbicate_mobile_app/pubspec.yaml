@@ -64,6 +64,7 @@ flutter:
     - lib/assets/centro_norte.jpg
     - lib/assets/facultades_prueba.json
     - lib/assets/areas_prueba.json
+    - lib/assets/grupos_prueba.json
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 

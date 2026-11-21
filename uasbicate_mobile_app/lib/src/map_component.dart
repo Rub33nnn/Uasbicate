@@ -5,12 +5,14 @@ class MapComponent extends StatefulWidget {
   final String coords;
   final String nombre;
   final double zoom;
+  final List<dynamic>? polygon;
 
   const MapComponent({
     super.key,
     required this.coords,
     required this.nombre,
     required this.zoom,
+    this.polygon
   });
 
   @override
@@ -48,6 +50,10 @@ class _MapComponent extends State<MapComponent> {
     if(oldWidget.coords != widget.coords || oldWidget.zoom != widget.zoom){
       actualizarCamara();
     }
+
+    if(widget.polygon != null){
+
+    }
   }
 
   
@@ -75,6 +81,26 @@ class _MapComponent extends State<MapComponent> {
     );
   }
 
+  Set <Polygon> get poligonos{
+    if(widget.polygon == null){
+      return{};
+    }
+    return{
+      Polygon(
+        polygonId: PolygonId("Area Facultad"),
+        points: [
+          for(var punto in widget.polygon!)
+          LatLng(punto[0], punto[1])
+        ],
+        fillColor: Colors.transparent,
+        strokeColor: Colors.blue,
+        strokeWidth: 2
+      )
+    };
+  }
+
+
+  
   void moverCamara() {
     mapController?.moveCamera(CameraUpdate.scrollBy(0, 150));
   }
@@ -107,6 +133,7 @@ class _MapComponent extends State<MapComponent> {
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).size.height * 0.1,
       ),
+      polygons: poligonos,
       style: estiloMapa,
       markers: marcadores,
       mapType: MapType.normal,
