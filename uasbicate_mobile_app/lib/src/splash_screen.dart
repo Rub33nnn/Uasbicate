@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uasbicate_mobile_app/src/colores_app.dart';
 import 'package:uasbicate_mobile_app/src/details_page.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -30,6 +31,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final colores = ColoresApp();
   @override
   void initState() {
     super.initState();
@@ -58,8 +60,9 @@ class _SplashScreenState extends State<SplashScreen> {
   }
   @override
   Widget build(BuildContext context) {
+    final tema = Theme.of(context);
     return Scaffold(  
-      backgroundColor: Color.fromARGB(255, 38, 41, 54),
+      backgroundColor: tema.scaffoldBackgroundColor,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

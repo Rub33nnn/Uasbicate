@@ -1,5 +1,6 @@
 //import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
 import 'package:flutter/material.dart';
+import 'package:uasbicate_mobile_app/src/colores_app.dart';
 
 //import 'package:uasbicate_mobile_app/src/details_page.dart';
 
@@ -30,9 +31,10 @@ class TileListSeleccion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tema = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: Color.fromARGB(255, 30, 41, 57),
+        color: tema.cardColor,
         border: Border.all(color: Color.fromARGB(255, 68, 68, 68)),
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
@@ -60,20 +62,23 @@ class TileListSeleccion extends StatelessWidget {
                 child: Image.network(
                   //Esto va a cambiar a imagen de la web cuando hagamos el web service
                   datoImg!,
-
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(Icons.school);
+                  },
                   fit: BoxFit.cover,
                 ),
               )
-            : Icon(Icons.location_on, color: Colors.white, size: 40),
-        title: Text(datoNom ?? '', style: TextStyle(color: Colors.white)),
+            : Icon(Icons.location_on, color: tema.primaryColor),
+        title: Text(datoNom ?? '', style: TextStyle(color: tema.primaryColor)),
         subtitle: Text(
           dataDescr ?? datoUbi ?? '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: Color.fromARGB(255, 96, 103, 129)),
+          style: TextStyle(color: tema.hoverColor),
         ),
         //Esto hace un callback a nuestro componente principal
         onTap: onTap
+       
       ),
     );
   }

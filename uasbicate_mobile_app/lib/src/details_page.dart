@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:uasbicate_mobile_app/src/colores_app.dart';
+import 'package:uasbicate_mobile_app/src/drawer_component.dart';
 import 'package:uasbicate_mobile_app/src/facultad_tile.dart';
 import 'package:uasbicate_mobile_app/src/map_component.dart';
 
@@ -56,28 +58,29 @@ class _DetailsPageState extends State<DetailsPage> {
   }
 
   Widget build(BuildContext context) {
+    final tema = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: IconThemeData(color:  Colors.white),
         title: Text(
           'UbiUAS',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         shape: Border(
           bottom: BorderSide(
-            color: Color.fromARGB(255, 133, 100, 13), // Color del borde
+            color: tema.highlightColor, // Color del borde
             width: 2.0, // Grosor del borde
           ),
         ),
         centerTitle: true,
-        backgroundColor: Color.fromARGB(255, 10, 17, 28),
+        backgroundColor: tema.appBarTheme.backgroundColor,
         elevation: 8,
       ),
       body: Stack(
         children: [
           //Contenedor para el mapa
           Container(
-            color: Color.fromARGB(255, 38, 41, 54),
+            color: tema.scaffoldBackgroundColor,
             child: Center(
               child: MapComponent(
                 coords: coordsActual,
@@ -103,7 +106,7 @@ class _DetailsPageState extends State<DetailsPage> {
               return Container(
                 padding: EdgeInsets.all(5),
                 decoration: BoxDecoration(
-                  color: Color.fromARGB(255, 30, 41, 57),
+                  color: tema.cardColor,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                 ),
 
@@ -130,7 +133,7 @@ class _DetailsPageState extends State<DetailsPage> {
                       padding: EdgeInsets.all(5),
                       
                       decoration: BoxDecoration(
-                        color: Color.fromARGB(255, 30, 41, 57),
+                        color: tema.scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: Color.fromARGB(255, 68, 68, 68), width: 1),
                         boxShadow: [
@@ -176,7 +179,7 @@ class _DetailsPageState extends State<DetailsPage> {
                                       textAlign: TextAlign.start,
                                       widget.datosName ?? '', 
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: tema.primaryColor,
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -187,7 +190,7 @@ class _DetailsPageState extends State<DetailsPage> {
                                       textAlign: TextAlign.start,
                                       widget.datosDom ?? widget.datosdescr ?? widget.datosUbicacion ?? '',
                                       style: TextStyle(
-                                        color: Color.fromARGB(255, 96, 103, 129),
+                                        color: tema.hoverColor,
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -216,7 +219,7 @@ class _DetailsPageState extends State<DetailsPage> {
                                 textAlign: TextAlign.start,
                                 'Encargado: ${widget.datoEncargado ?? ''} ',
                                 style: TextStyle(
-                                  color: Color.fromARGB(255, 96, 103, 129),
+                                  color: tema.hoverColor,
                                   fontSize: 15,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -232,7 +235,7 @@ class _DetailsPageState extends State<DetailsPage> {
                               textAlign: TextAlign.end,
                               'Horario de atencion: ${widget.datoHorario ?? ''} ',
                               style: TextStyle(
-                                color: Color.fromARGB(255, 96, 103, 129),
+                                color: tema.hoverColor,
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -301,6 +304,7 @@ class _DetailsPageState extends State<DetailsPage> {
           ),
         ],
       ),
+      
     );
   }
 
