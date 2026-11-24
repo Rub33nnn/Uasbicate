@@ -28,6 +28,7 @@ class MyApp extends StatelessWidget {
           primaryColor: colores.lightcolorTextoPrincipal,
           hoverColor: colores.lightcolorTextoSecundario,
           cardColor: colores.lightcolorElemento,
+          dividerColor: Color.fromARGB(255, 210, 210, 210),
           highlightColor: colores.lightbordeDestacado,
           appBarTheme: AppBarTheme(
             backgroundColor: colores.lightcolorAppBar,
@@ -43,6 +44,7 @@ class MyApp extends StatelessWidget {
           scaffoldBackgroundColor: colores.darkcolorFondo,
           primaryColor: colores.darkcolorTextoPrincipal,
           hoverColor: colores.darkcolorTextoSecundario,
+          dividerColor:colores.darkborde,
           cardColor: colores.darkcolorElemento,
           highlightColor: colores.darkbordeDestacado,
           appBarTheme: AppBarTheme(
