@@ -3,6 +3,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:uasbicate_mobile_app/src/colores_app.dart';
+import 'package:uasbicate_mobile_app/src/drawer_component.dart';
 import 'package:uasbicate_mobile_app/src/splash_screen.dart';
 
 import 'src/details_page.dart';
@@ -11,6 +13,7 @@ class Listview_UA extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tema = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -19,18 +22,19 @@ class Listview_UA extends StatelessWidget {
         ),
         shape: Border(
           bottom: BorderSide(
-            color: Color.fromARGB(255, 133, 100, 13),
+            color: tema.highlightColor,
             width: 2.0,
           ),
         ),
         centerTitle: true,
-        backgroundColor: Color.fromARGB(255, 10, 17, 28),
+        backgroundColor: tema.appBarTheme.backgroundColor,
         elevation: 8,
+        iconTheme: IconThemeData(color: Colors.white),
       ),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
-          color: Color.fromARGB(255, 38, 41, 54)
+          color: tema.scaffoldBackgroundColor
         ),
         child: FutureBuilder(
           future: DefaultAssetBundle.of(context).loadString('lib/assets/unidades_prueba.json'),
@@ -46,12 +50,11 @@ class Listview_UA extends StatelessWidget {
                 return Container(
                   width: 40,
                   decoration: BoxDecoration(
-                    color: Color.fromARGB(255, 30, 41, 57),
+                    color: tema.cardColor,
                     border: Border.all(color: Color.fromARGB(255, 68, 68, 68)),
                     borderRadius: BorderRadius.circular(10)
                   ),
                   child: ListTile(
-                    tileColor: Colors.transparent,
                     contentPadding: EdgeInsets.zero,
                     minVerticalPadding: 5,
                     minTileHeight: 5,
@@ -64,13 +67,13 @@ class Listview_UA extends StatelessWidget {
                     title: Text(
                       '${showData[index]["nombre"]}',
                       style: TextStyle(
-                        color: Colors.white
+                        color: tema.primaryColor
                       ),
                     ),
                     subtitle: Text(
                       '${showData[index]["ubicacion"]}',
                       style: TextStyle(
-                        color: Color.fromARGB(255, 96, 103, 129)
+                        color: tema.hoverColor
                       ),
                     ),
                      onTap: (){
@@ -94,7 +97,7 @@ class Listview_UA extends StatelessWidget {
                             );
                           },
                           opaque: true,
-                          barrierColor: Color.fromARGB(255, 38, 41, 54)
+                          barrierColor: tema.scaffoldBackgroundColor
                         )
                       );
                     },
@@ -104,6 +107,11 @@ class Listview_UA extends StatelessWidget {
             );
           },
         ),
+      ),
+      drawer: Drawer(
+        backgroundColor: tema.scaffoldBackgroundColor,
+        shape: const RoundedRectangleBorder(),
+        child: DrawerComponent(),
       ),
     );
   }

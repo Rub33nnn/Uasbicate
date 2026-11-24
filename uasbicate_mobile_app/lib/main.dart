@@ -1,24 +1,64 @@
 import 'package:flutter/material.dart';
 import 'package:uasbicate_mobile_app/select_ua.dart';
+import 'package:uasbicate_mobile_app/src/colores_app.dart';
+import 'package:uasbicate_mobile_app/src/theme_controller.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await ThemeController.cargarTema();
+
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final colores = ColoresApp();
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-        scaffoldBackgroundColor: Color.fromARGB(255, 30, 41, 57),
-        canvasColor: Color.fromARGB(255, 30, 41, 57)
-      ),
-      title: 'UASbicate',
-      color: Color.fromARGB(255, 30, 41, 57),
-      home: Listview_UA(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.themeMode,
+      builder: (context, modo, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+        //tema claro
+        theme: ThemeData(
+          brightness: Brightness.light,
+          scaffoldBackgroundColor: colores.lightcolorFondo,
+          primaryColor: colores.lightcolorTextoPrincipal,
+          hoverColor: colores.lightcolorTextoSecundario,
+          cardColor: colores.lightcolorElemento,
+          highlightColor: colores.lightbordeDestacado,
+          appBarTheme: AppBarTheme(
+            backgroundColor: colores.lightcolorAppBar,
+            foregroundColor: colores.lightcolorTextoPrincipal,
+            shape: Border(
+              bottom: BorderSide(color: colores.lightbordeDestacado),
+            ),
+          )
+        ),
+        //tema oscuro
+        darkTheme: ThemeData( 
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: colores.darkcolorFondo,
+          primaryColor: colores.darkcolorTextoPrincipal,
+          hoverColor: colores.darkcolorTextoSecundario,
+          cardColor: colores.darkcolorElemento,
+          highlightColor: colores.darkbordeDestacado,
+          appBarTheme: AppBarTheme(
+            backgroundColor: colores.darkcolorAppBar,
+            foregroundColor: colores.darkcolorTextoPrincipal,
+            shape: Border(
+              bottom: BorderSide(color: colores.darkbordeDestacado),
+            ),
+          )
+        ),
+        themeMode: modo,
+        title: 'UASbicate',
+        color: Color.fromARGB(255, 30, 41, 57),
+        home: Listview_UA(),
+      );  
+      },
     );
   }
 }
