@@ -135,15 +135,8 @@ class _DetailsPageState extends State<DetailsPage> {
                       decoration: BoxDecoration(
                         color: tema.scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Color.fromARGB(255, 68, 68, 68), width: 1),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color.fromARGB(255, 0, 0, 0).withValues(alpha: 0.5),
-                            spreadRadius: 0,
-                            blurRadius: 7,
-                            offset: Offset(0, 0),
-                          )
-                        ]
+                        border: Border.all(color: tema.dividerColor, width: 1),
+                        
                       ),
                       child: Expanded(
                         child: Row(
@@ -164,6 +157,9 @@ class _DetailsPageState extends State<DetailsPage> {
                                       widget.datosImage,
                                       
                                       fit: BoxFit.cover,
+                                      errorBuilder:(context, error, stackTrace) {
+                                        return Icon(Icons.image_not_supported_outlined);
+                                      },
                                     ),
                                   ),
                                 ),

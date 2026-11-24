@@ -35,16 +35,9 @@ class TileListSeleccion extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: tema.cardColor,
-        border: Border.all(color: Color.fromARGB(255, 68, 68, 68)),
+        border: Border.all(color: tema.dividerColor),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: const Color.fromARGB(255, 0, 0, 0).withValues(alpha: 0.3),
-            spreadRadius: 1,
-            blurRadius: 7,
-            offset: Offset(0, 0),
-          ),
-        ],
+        
       ),
 
       child: ListTile(
@@ -53,11 +46,12 @@ class TileListSeleccion extends StatelessWidget {
         minTileHeight: 5,
         leading: datoImg != null
             ? Container(
-                width: 60,
-                height: 60,
+                width: 54,
+                height: 54,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
+                  
                 ),
                 child: Image.network(
                   //Esto va a cambiar a imagen de la web cuando hagamos el web service

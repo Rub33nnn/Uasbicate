@@ -51,7 +51,7 @@ class Listview_UA extends StatelessWidget {
                   width: 40,
                   decoration: BoxDecoration(
                     color: tema.cardColor,
-                    border: Border.all(color: Color.fromARGB(255, 68, 68, 68)),
+                    border: Border.all(color: tema.dividerColor),
                     borderRadius: BorderRadius.circular(10)
                   ),
                   child: ListTile(
