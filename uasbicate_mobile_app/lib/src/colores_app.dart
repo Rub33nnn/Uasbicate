@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 //Aqui estan definidos todos los colores que usa la app, tanto para modo claro como para modo oscuro
 class ColoresApp {

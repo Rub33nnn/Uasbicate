@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:uasbicate_mobile_app/select_ua.dart';
 import 'package:uasbicate_mobile_app/src/colores_app.dart';
+import 'package:uasbicate_mobile_app/src/splash_screen.dart';
 import 'package:uasbicate_mobile_app/src/theme_controller.dart';
 
 void main() async{
@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
         themeMode: modo,
         title: 'UASbicate',
         color: Color.fromARGB(255, 30, 41, 57),
-        home: Listview_UA(),
+        home: SplashScreen(),
       );  
       },
     );

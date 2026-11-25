@@ -1,12 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:uasbicate_mobile_app/src/colores_app.dart';
-import 'package:uasbicate_mobile_app/src/drawer_component.dart';
 import 'package:uasbicate_mobile_app/src/facultad_tile.dart';
 import 'package:uasbicate_mobile_app/src/map_component.dart';
 
+// ignore: must_be_immutable
 class DetailsPage extends StatefulWidget {
   var datosName;
   var datosUbicacion;
