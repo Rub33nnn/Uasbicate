@@ -41,6 +41,7 @@ class DrawerComponent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [ 
               FloatingActionButton(
+                elevation: 0,
                 backgroundColor: tema.appBarTheme.backgroundColor,
                 child: Icon(Icons.light_mode, color: Colors.white,),
                 onPressed: () {
@@ -49,6 +50,7 @@ class DrawerComponent extends StatelessWidget {
               ),
               SizedBox(width: 20,),
               FloatingActionButton(
+                elevation: 0,
                 backgroundColor: tema.appBarTheme.backgroundColor,
                 child: Icon(Icons.dark_mode, color: Colors.white,),
                 onPressed: () {

@@ -1,6 +1,5 @@
 //import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
 import 'package:flutter/material.dart';
-import 'package:uasbicate_mobile_app/src/colores_app.dart';
 
 //import 'package:uasbicate_mobile_app/src/details_page.dart';
 
