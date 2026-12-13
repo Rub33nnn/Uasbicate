@@ -90,7 +90,7 @@ class _MapComponent extends State<MapComponent> {
         polygonId: PolygonId("Area Facultad"),
         points: [
           for(var punto in widget.polygon!)
-          LatLng(punto[0], punto[1])
+          LatLng(punto[1], punto[0])
         ],
         fillColor: Colors.transparent,
         strokeColor: Colors.blue,

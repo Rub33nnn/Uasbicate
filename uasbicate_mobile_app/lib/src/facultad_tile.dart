@@ -56,7 +56,10 @@ class TileListSeleccion extends StatelessWidget {
                   //Esto va a cambiar a imagen de la web cuando hagamos el web service
                   datoImg!,
                   errorBuilder: (context, error, stackTrace) {
-                    return Icon(Icons.school);
+                    return Icon(
+                      Icons.school,
+                      size: 60,
+                      );
                   },
                   fit: BoxFit.cover,
                 ),

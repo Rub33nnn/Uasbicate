@@ -1,11 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 import 'package:uasbicate_mobile_app/src/facultad_tile.dart';
 import 'package:uasbicate_mobile_app/src/map_component.dart';
 
 // ignore: must_be_immutable
 class DetailsPage extends StatefulWidget {
+  var id;
   var datosName;
   var datosUbicacion;
   var datosCoords;
@@ -17,6 +19,7 @@ class DetailsPage extends StatefulWidget {
   var datoHorario;
 
   DetailsPage({
+    this.id,
     this.datosName,
     this.datosUbicacion,
     this.datosImage,
@@ -34,8 +37,9 @@ class DetailsPage extends StatefulWidget {
 
 class _DetailsPageState extends State<DetailsPage> {
   //Estado inicial de las variables
-  String jsonaabrir =
-      'lib/assets/facultades_prueba.json'; //json que se va a abrir
+  String urlabrir =
+      'https://uasbicate-back.onrender.com/api/v1/unidades-regionales'; //json que se va a abrir
+  String hijos = "puntos-interes"; //Hijos del area
   bool mostrarlista = true; //Define si se va a abrir una lista
   double tamanoimagen = 100;
   final DraggableScrollableController sheetcontrole =
@@ -45,6 +49,8 @@ class _DetailsPageState extends State<DetailsPage> {
   late String coordsActual;
   late String nombreActual;
   late double zoomActual;
+  late Future<List> listaFuture;
+ 
 
   @override
   @override
@@ -52,6 +58,10 @@ class _DetailsPageState extends State<DetailsPage> {
     super.initState();
     coordsActual = widget.datosCoords;
     nombreActual = widget.datosName;
+
+    //Hacemos la llamada inicial a la ap
+    listaFuture = llamarUrl(widget.id, hijos);
+ 
     zoomActual = 16;
   }
 
@@ -59,7 +69,7 @@ class _DetailsPageState extends State<DetailsPage> {
     final tema = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color:  Colors.white),
+        iconTheme: IconThemeData(color: Colors.white),
         title: Text(
           'UbiUAS',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -129,17 +139,16 @@ class _DetailsPageState extends State<DetailsPage> {
                     //Informacion de la seleccion
                     Container(
                       padding: EdgeInsets.all(5),
-                      
+
                       decoration: BoxDecoration(
                         color: tema.scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: tema.dividerColor, width: 1),
-                        
                       ),
                       child: Expanded(
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          
+
                           children: [
                             if (widget.datosImage != null)
                               Expanded(
@@ -153,11 +162,15 @@ class _DetailsPageState extends State<DetailsPage> {
                                     ),
                                     child: Image.network(
                                       widget.datosImage,
-                                      
+
                                       fit: BoxFit.cover,
-                                      errorBuilder:(context, error, stackTrace) {
-                                        return Icon(Icons.image_not_supported_outlined);
-                                      },
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return Icon(
+                                              Icons
+                                                  .image_not_supported_outlined,
+                                            );
+                                          },
                                     ),
                                   ),
                                 ),
@@ -169,9 +182,9 @@ class _DetailsPageState extends State<DetailsPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                      Text(
+                                    Text(
                                       textAlign: TextAlign.start,
-                                      widget.datosName ?? '', 
+                                      widget.datosName ?? '',
                                       style: TextStyle(
                                         color: tema.primaryColor,
                                         fontSize: 20,
@@ -182,7 +195,10 @@ class _DetailsPageState extends State<DetailsPage> {
                                     ),
                                     Text(
                                       textAlign: TextAlign.start,
-                                      widget.datosDom ?? widget.datosdescr ?? widget.datosUbicacion ?? '',
+                                      widget.datosDom ??
+                                          widget.datosdescr ??
+                                          widget.datosUbicacion ??
+                                          '',
                                       style: TextStyle(
                                         color: tema.hoverColor,
                                         fontSize: 15,
@@ -196,7 +212,6 @@ class _DetailsPageState extends State<DetailsPage> {
                               ),
                             ),
                             SizedBox(height: 15),
-                            
                           ],
                         ),
                       ),
@@ -221,22 +236,22 @@ class _DetailsPageState extends State<DetailsPage> {
                                 maxLines: 2,
                               ),
                             ),
-                          
+
                           if (widget.datoHorario != null)
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.45,
-                            child: Text(
-                              textAlign: TextAlign.end,
-                              'Horario de atencion: ${widget.datoHorario ?? ''} ',
-                              style: TextStyle(
-                                color: tema.hoverColor,
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.45,
+                              child: Text(
+                                textAlign: TextAlign.end,
+                                'Horario de atencion: ${widget.datoHorario ?? ''} ',
+                                style: TextStyle(
+                                  color: tema.hoverColor,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
                               ),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
                             ),
-                          ),
                         ],
                       ),
 
@@ -244,14 +259,69 @@ class _DetailsPageState extends State<DetailsPage> {
                     //Lista de elementos
                     if (mostrarlista)
                       FutureBuilder(
-                        future: DefaultAssetBundle.of(context)
-                            .loadString(jsonaabrir),
+                        future: listaFuture, //Asignamo la info al future
                         initialData: [],
                         builder:
-                            (BuildContext context, AsyncSnapshot snapshot) {
-                              var showData = json.decode(
-                                snapshot.data.toString(),
-                              );
+                            (
+                              BuildContext context,
+                              AsyncSnapshot<List> snapshot,
+                            ) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "lib/assets/icon/ubiUasLogo.png",
+                                        width: 200,
+                                        fit: BoxFit.cover,
+                                        alignment: const Alignment(0, 0),
+                                      ),
+                                      Text("Cargando..."),
+                                    ],
+                                  ),
+                                );
+                              }
+
+                              if (snapshot.hasError) {
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "lib/assets/icon/ubiUasLogo.png",
+                                        width: 200,
+                                        fit: BoxFit.cover,
+                                        alignment: const Alignment(0, 0),
+                                      ),
+                                      Text(
+                                        "Error al cargar los datos: ${snapshot.error}",
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
+
+                              if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "lib/assets/icon/ubiUasLogo.png",
+                                        width: 200,
+                                        fit: BoxFit.cover,
+                                        alignment: const Alignment(0, 0),
+                                      ),
+                                      Text(
+                                        "No hay datos disponibles para tu busqueda",
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
+                              var showData = snapshot.data!;
                               return Column(
                                 children: List.generate(showData.length, (
                                   index,
@@ -263,26 +333,26 @@ class _DetailsPageState extends State<DetailsPage> {
                                     child: TileListSeleccion(
                                       datoNom: showData[index]["nombre"],
                                       dataDescr: showData[index]["descripcion"],
-                                      datoImg: showData[index]["imagen"],
+                                      datoImg: showData[index]["imagen_url"],
                                       datoUbi: showData[index]["ubicacion"],
-                                      datocoord: showData[index]["coordenadas"],
+                                        datocoord: showData[index]["ubicacion_fisica"]?["punto"]?["coordinates"] == null
+                                          ? null
+                                          : '${showData[index]["ubicacion_fisica"]["punto"]["coordinates"][1]}, ${showData[index]["ubicacion_fisica"]["punto"]["coordinates"][0]}',
                                       datodom: showData[index]["domicilio"],
 
                                       onTap: () {
                                         //Actualizamos el componente con la nueva info
-                                        if (showData[index]['tipo'] ==
-                                                'grupo' ||
-                                            (showData[index]['tipo'] ==
-                                                'facultad')) {
+                                        if (showData[index]['navegacion']['recurso_hijos'] != null){
                                           actualizarlista(showData[index]);
                                         } else {
                                           actualizarinfo(showData[index]);
                                         }
                                         //Si hay area deibujaremos un poligono
-                                        print(showData[index]);
-
-                                        if (showData[index]["area"] != null) {
-                                          dibujarMapa(showData[index]["area"]);
+                                        if (showData[index]["ubicacion_fisica"] != null) {
+                                          if(showData[index]["ubicacion_fisica"]["superficie"] != null){
+                                            dibujarMapa(showData[index]["ubicacion_fisica"]["superficie"]["coordinates"][0][0]);
+                                          }
+                                          
                                         }
                                       },
                                     ),
@@ -298,7 +368,6 @@ class _DetailsPageState extends State<DetailsPage> {
           ),
         ],
       ),
-      
     );
   }
 
@@ -309,11 +378,22 @@ class _DetailsPageState extends State<DetailsPage> {
     }
 
     setState(() {
-      if (showData['tipo'] == 'facultad') {
-        jsonaabrir = 'lib/assets/areas_prueba.json';
-      } else if (showData['tipo'] == 'grupo') {
-        jsonaabrir = 'lib/assets/grupos_prueba.json';
-      }
+      widget.id = showData['id'];
+      if  (showData['categoria'] == null){
+        hijos = showData['navegacion']['recurso_hijos'];
+        
+        urlabrir = 'https://uasbicate-back.onrender.com/api/v1/areas';
+        //Hacemos la llamada a la api desde aquí
+        //Si se va a reconstruir la lista es necesario llamarla
+        //Pero si solo se va a actualizar la info sin nuevas llamadas, no es necesario hacerla
+        //Si dejabamos que el state se encargara de esto, cualquier movimiento en la app iba a hacer una llamada aín si la info de la lista no cambiaba
+        listaFuture = llamarUrl(widget.id, hijos);
+      } else if (showData['categoria']['codigo'] =='facultad') {
+        hijos = "areas";
+        
+        urlabrir = 'https://uasbicate-back.onrender.com/api/v1/puntos-interes';
+        listaFuture = llamarUrl(widget.id, hijos);
+      } 
     });
 
     //Actualizamos la info de la cabecera
@@ -321,10 +401,11 @@ class _DetailsPageState extends State<DetailsPage> {
   }
 
   void actualizarinfo(dynamic showData) async {
-    if (showData['coordenadas'] != null) {
+    if (showData["ubicacion_fisica"]!= null) {
       bajarDragableScroll();
     }
     setState(() {
+      
       widget.datosName = showData["nombre"];
       widget.datosImage = showData["imagen"];
       widget.datosDom = showData["domicilio"];
@@ -335,8 +416,8 @@ class _DetailsPageState extends State<DetailsPage> {
 
       tamanoimagen = 100;
 
-      if (showData['coordenadas'] != null) {
-        coordsActual = showData['coordenadas'];
+      if (showData["ubicacion_fisica"] != null) {
+        coordsActual = '${showData["ubicacion_fisica"]["punto"]["coordinates"][1]}, ${showData["ubicacion_fisica"]["punto"]["coordinates"][0]}';
         nombreActual = showData['nombre'];
         zoomActual = 18;
       }
@@ -352,9 +433,18 @@ class _DetailsPageState extends State<DetailsPage> {
   }
 
   void dibujarMapa(dynamic area) {
-    print(area);
+    print("Area: " + area.toString());
     setState(() {
       widget.datosPolygon = area;
     });
+  }
+
+  Future<List> llamarUrl(id, String hijos) async {
+    var url = '$urlabrir/$id/$hijos';
+    print("URL: " + url);
+    final respuesta = await get(Uri.parse(url));
+    final _respuestajson = json.decode(respuesta.body);
+
+    return _respuestajson['data'];
   }
 }
