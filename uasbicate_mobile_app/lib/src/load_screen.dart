@@ -5,6 +5,7 @@ import 'package:uasbicate_mobile_app/src/details_page.dart';
 // ignore: must_be_immutable
 class LoadScreen extends StatefulWidget {
 
+  var id;
   var datosName;
   var datosUbicacion;
   var datosCoords;
@@ -16,6 +17,7 @@ class LoadScreen extends StatefulWidget {
   var datoHorario;
 
   LoadScreen({
+    this.id,
     this.datosName,
     this.datosUbicacion,
     this.datosImage,
@@ -46,6 +48,7 @@ class _LoadScreenState extends State<LoadScreen> {
             transitionDuration: Duration(milliseconds: 200),
             reverseTransitionDuration: Duration(microseconds: 200),
             pageBuilder: (context, animation, secondaryAnimation) => DetailsPage(
+              id: widget.id,
               datosName: widget.datosName,
               datosUbicacion: widget.datosUbicacion,
               datosCoords: widget.datosCoords,
