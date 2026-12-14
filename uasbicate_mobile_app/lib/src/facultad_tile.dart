@@ -36,45 +36,50 @@ class TileListSeleccion extends StatelessWidget {
         color: tema.cardColor,
         border: Border.all(color: tema.dividerColor),
         borderRadius: BorderRadius.circular(10),
-        
       ),
 
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        minVerticalPadding: 5,
-        minTileHeight: 5,
-        leading: datoImg != null
-            ? Container(
-                width: 54,
-                height: 54,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  
-                ),
-                child: Image.network(
-                  //Esto va a cambiar a imagen de la web cuando hagamos el web service
-                  datoImg!,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Icon(
-                      Icons.school,
-                      size: 60,
-                      );
-                  },
-                  fit: BoxFit.cover,
-                ),
-              )
-            : Icon(Icons.location_on, color: tema.primaryColor),
-        title: Text(datoNom ?? '', style: TextStyle(color: tema.primaryColor)),
-        subtitle: Text(
-          dataDescr ?? datoUbi ?? '',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: tema.hoverColor),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: (){},
+          splashColor: Colors.blue.withValues(alpha: 0.3),
+          borderRadius: BorderRadius.circular(20),
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            minVerticalPadding: 5,
+            minTileHeight: 5,
+            leading: datoImg != null
+                ? Container(
+                    width: 54,
+                    height: 54,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Image.network(
+                      //Esto va a cambiar a imagen de la web cuando hagamos el web service
+                      datoImg!,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Icon(Icons.school, size: 60);
+                      },
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                : Icon(Icons.location_on, color: tema.primaryColor, size: 57),
+            title: Text(
+              datoNom ?? '',
+              style: TextStyle(color: tema.primaryColor),
+            ),
+            subtitle: Text(
+              dataDescr ?? datoUbi ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: tema.hoverColor),
+            ),
+            //Esto hace un callback a nuestro componente principal
+            onTap: onTap,
+          ),
         ),
-        //Esto hace un callback a nuestro componente principal
-        onTap: onTap
-       
       ),
     );
   }
