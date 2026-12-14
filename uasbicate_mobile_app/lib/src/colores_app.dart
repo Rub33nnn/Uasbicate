@@ -9,7 +9,7 @@ class ColoresApp {
     var darkborde = Color.fromARGB(255, 68, 68, 68);
     var darkcolorElemento = Color.fromARGB(255, 30, 41, 57);
     var darkcolorTextoPrincipal = Colors.white; 
-    var darkcolorTextoSecundario = Color.fromARGB(255, 96, 103, 129);
+    var darkcolorTextoSecundario = Color.fromARGB(255, 153, 161, 189);
   
   
     var lightcolorAppBar = Color.fromARGB(255, 0, 38, 99);
