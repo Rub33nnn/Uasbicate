@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MapComponent extends StatefulWidget {
   final String coords;
   final String nombre;
   final double zoom;
   final List<dynamic>? polygon;
+  final List<Map<String, dynamic>>? puntosInteres;
 
   const MapComponent({
     super.key,
     required this.coords,
     required this.nombre,
     required this.zoom,
-    this.polygon
+    this.polygon,
+    this.puntosInteres
   });
 
   @override
@@ -40,6 +43,8 @@ class _MapComponent extends State<MapComponent> {
         snippet: "Unidad Los Mochis",
       ),
     ),
+
+    ...crearMarcadores(widget.puntosInteres ?? const <Map<String, dynamic>>[])
   };
   @override
   //Este metodo se llama cuano se actualiza el widget con nueva informacion
@@ -59,7 +64,7 @@ class _MapComponent extends State<MapComponent> {
   
   Future<void> actualizarCamara() async {
     //Variables para controlar la camara
-    const desplazamiento = 50.0; //Desplazamiento aproximado en metros hacia el norte
+    const desplazamiento = 40.0; //Desplazamiento aproximado en metros hacia el norte
     const metrosPorGrado = 111320.0; //Metros por grado de latitud
 
     if (mapController == null) return;
@@ -99,11 +104,31 @@ class _MapComponent extends State<MapComponent> {
     };
   }
 
+  Set<Marker> crearMarcadores(List<Map<String, dynamic>> puntos) {
+    return puntos.map((punto) {
+      return Marker(
+        markerId: MarkerId(punto['id']),
+        position: LatLng(
+          punto['latitud'],
+          punto['longitud'],
+        ),
+        icon: BitmapDescriptor.defaultMarkerWithHue(
+          BitmapDescriptor.hueBlue
+        ),
+        infoWindow: InfoWindow(
+          title: punto['nombre'],
+        ),
+      );
+    }).toSet();
+  }
+
 
   
   void moverCamara() {
     mapController?.moveCamera(CameraUpdate.scrollBy(0, 150));
   }
+
+ 
 
 
   @override

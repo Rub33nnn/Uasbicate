@@ -57,7 +57,6 @@ class TileListSeleccion extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Image.network(
-                      //Esto va a cambiar a imagen de la web cuando hagamos el web service
                       datoImg!,
                       errorBuilder: (context, error, stackTrace) {
                         return Icon(Icons.school, size: 60);

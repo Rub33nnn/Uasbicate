@@ -7,6 +7,7 @@ import 'package:http/http.dart';
 import 'package:uasbicate_mobile_app/src/facultad_tile.dart';
 import 'package:uasbicate_mobile_app/src/map_component.dart';
 import 'package:uasbicate_mobile_app/src/searchBar.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 // ignore: must_be_immutable
 class DetailsPage extends StatefulWidget {
@@ -55,6 +56,9 @@ class _DetailsPageState extends State<DetailsPage> {
   late String nombreActual;
   late double zoomActual;
   late Future<List> listaFuture;
+  late List<Map<String, dynamic>> puntosInteres = [];
+  late String idFiltro;
+
   List<dynamic> historial = [];
   List<dynamic> dataInfo = [];
 
@@ -67,9 +71,11 @@ class _DetailsPageState extends State<DetailsPage> {
     super.initState();
     coordsActual = widget.datosCoords;
     nombreActual = widget.datosName;
+    idFiltro = widget.id.toString();
 
     //Hacemos la llamada inicial a la ap
-    listaFuture = llamarUrl(widget.id, hijos);
+    
+    crearMarcadores();
 
     zoomActual = 16;
   }
@@ -104,6 +110,7 @@ class _DetailsPageState extends State<DetailsPage> {
                 nombre: nombreActual,
                 zoom: zoomActual,
                 polygon: widget.datosPolygon,
+                puntosInteres: puntosInteres,
               ),
             ),
           ),
@@ -113,7 +120,12 @@ class _DetailsPageState extends State<DetailsPage> {
             top: 5,
             left: 15,
             right: 15,
-            child: Searchbarra()
+            child: Searchbarra(
+              idfiltro: '1',
+              onTap: (showData) {
+                recibirinfo(showData);
+              },
+            )
           ),
 
           //Panel deslizable
@@ -171,6 +183,23 @@ class _DetailsPageState extends State<DetailsPage> {
                         ),
                       ),
 
+                      Container(
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: tema.cardColor,
+                          side: BorderSide(color: tema.dividerColor, width: 1),
+                          elevation: 0
+                        ),
+                        onPressed: (){
+                          abrirComoLlegar(
+                            coordsActual
+                          );
+                        }, 
+                        icon: Icon(Icons.directions, color: tema.primaryColor,),
+                          label: Text("Cómo llegar", style: TextStyle(color: tema.primaryColor),),
+                      ),
+                    ),
+
                     //Informacion de la seleccion
                     Container(
                       padding: EdgeInsets.all(5),
@@ -184,7 +213,7 @@ class _DetailsPageState extends State<DetailsPage> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (widget.datosImage != null)
+                          if (widget.datosImage != null )
                             Expanded(
                               flex: 1,
                               child: Center(
@@ -318,6 +347,7 @@ class _DetailsPageState extends State<DetailsPage> {
                             ),
                           ),
                           SizedBox(height: 15),
+
                         ],
                       ),
                     ),
@@ -476,7 +506,7 @@ class _DetailsPageState extends State<DetailsPage> {
     }
     setState(() {
       widget.datosName = showData["nombre"];
-      widget.datosImage = showData["imagen_url"];
+      widget.datosImage = showData["imagen_url"] ?? showData["imagen_url"];
       widget.datosDom = showData["domicilio"];
       widget.datoEncargado = showData["encargado"];
       widget.datoHorario = showData["horarios"];
@@ -501,6 +531,7 @@ class _DetailsPageState extends State<DetailsPage> {
     var _showData = <String, dynamic>{};
     _showData["nombre"] = widget.datosName;
     _showData["imagen_url"] = widget.datosImage;
+    _showData["logotipo_url"] = widget.datosImage;
     _showData["domicilio"] = widget.datosDom;
     _showData["encargado"] = widget.datoEncargado;
     _showData["horarios"] = widget.datoHorario;
@@ -510,6 +541,7 @@ class _DetailsPageState extends State<DetailsPage> {
     dataInfo.add(_showData);
   }
 
+  //Metodo para controlar el DragableScroll
   void bajarDragableScroll() {
     sheetcontrole.animateTo(
       0.5,
@@ -518,11 +550,14 @@ class _DetailsPageState extends State<DetailsPage> {
     );
   }
 
+  //Este metodo se llama cuando se debe dibujar un poligono en el mapa
   void dibujarMapa(dynamic area) {
     setState(() {
       widget.datosPolygon = area;
     });
   }
+
+  //Metodo que llama a la url de la api
 
   Future<List> llamarUrl(id, String hijos) async {
     var url = '$urlabrir/$id/$hijos';
@@ -531,11 +566,75 @@ class _DetailsPageState extends State<DetailsPage> {
 
     return _respuestajson['data'];
   }
+
+  //Vuelve a un estado anterior de la informacion
   void volver() {
     setState(() {
       listaFuture = historial.removeLast();
       var _showData = dataInfo.removeLast();
       actualizarinfo(_showData);
     });
+  }
+
+  //Metodo que se llama cuando se realiza una busqueda, para mostrar la info
+  void recibirinfo(dynamic showData) {
+    if (showData['navegacion']['recurso_hijos'] != null) {
+      actualizarlista(showData);
+    } else {
+      actualizarinfo(showData);
+    }
+    //Si hay area deibujaremos un poligono
+    if (showData["ubicacion_fisica"] != null) {
+      if (showData["ubicacion_fisica"]["superficie"] != null) {
+        dibujarMapa(
+          showData["ubicacion_fisica"]["superficie"]["coordinates"][0][0],
+        );
+      }
+    }
+  }
+
+  void crearMarcadores() async{
+    listaFuture = llamarUrl(widget.id, hijos);
+
+    /*
+     final List<Map<String, dynamic>> nuevosMarcadores = [];
+
+    for (var elemento in await listaFuture){
+      final punto = elemento['ubicacion_fisica']?['punto'];
+
+      if (punto == null) continue;
+
+      final coordenadas = punto['coordinates'];
+      nuevosMarcadores.add({
+        'id': elemento['id'].toString(),
+        'nombre': elemento['nombre'],
+        'latitud': coordenadas[1],
+        'longitud': coordenadas[0],
+      });
+    }
+    if (!mounted) return;
+
+    setState(() {
+      puntosInteres = nuevosMarcadores;
+    });
+    */
+  }
+
+   Future<void> abrirComoLlegar(String coords) async {
+    final coordenadas = coords.split(',');
+    final latitud = coordenadas[0];
+    final longitud = coordenadas[1];
+    final Uri url = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1'
+      '&destination=$latitud,$longitud'
+      '&travelmode=driving'
+    );
+
+    if (!await launchUrl(
+      url,
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw Exception('No se pudo abrir Google Maps');
+    }
   }
 }

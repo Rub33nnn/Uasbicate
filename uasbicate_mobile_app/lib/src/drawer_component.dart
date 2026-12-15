@@ -19,10 +19,11 @@ class DrawerComponent extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CircleAvatar(
-                  radius: 50,
-                  child: Icon(Icons.school, size: 50),
-                ),
+                
+              Image.asset(
+                "lib/assets/icon/ubiUasLogo.png",
+                width: 100,
+              ),
                 SizedBox(height: 5,),
                 Text(
                   "UbiUAS", 
