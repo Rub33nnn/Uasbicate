@@ -3,11 +3,16 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uasbicate_mobile_app/src/colores_app.dart';
 import 'package:uasbicate_mobile_app/src/drawer_component.dart';
 import 'package:uasbicate_mobile_app/src/load_screen.dart';
 import 'package:http/http.dart';
+import 'package:uasbicate_mobile_app/src/theme_controller.dart';
 
 class Listview_UA extends StatelessWidget {
+  final colores = ColoresApp();
+  bool modooscuro = true;
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
@@ -17,6 +22,26 @@ class Listview_UA extends StatelessWidget {
           'UbiUAS',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          FloatingActionButton(
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+            child: Icon(
+              Icons.brightness_medium,
+              color: Colors.white
+            ),
+            onPressed: () {
+              if(modooscuro){
+                modooscuro = false;
+                ThemeController.cambiarTema(false);
+              }else{
+                modooscuro = true;
+                ThemeController.cambiarTema(true);
+              }
+              
+            },
+          ),
+        ],
         shape: Border(
           bottom: BorderSide(color: tema.highlightColor, width: 2.0),
         ),
@@ -26,7 +51,7 @@ class Listview_UA extends StatelessWidget {
         iconTheme: IconThemeData(color: Colors.white),
       ),
       body: Container(
-        padding: EdgeInsets.symmetric(horizontal: 4),
+        padding: EdgeInsets.symmetric(horizontal: 4, vertical: 10),
         decoration: BoxDecoration(color: tema.scaffoldBackgroundColor),
         child: FutureBuilder(
           future: llamarUrl(),
@@ -237,11 +262,6 @@ class Listview_UA extends StatelessWidget {
           },
         ),
       ),
-      drawer: Drawer(
-        backgroundColor: tema.scaffoldBackgroundColor,
-        shape: const RoundedRectangleBorder(),
-        child: DrawerComponent(),
-      ),
     );
   }
 
@@ -251,5 +271,10 @@ class Listview_UA extends StatelessWidget {
     final _respuestajson = json.decode(respuesta.body);
 
     return _respuestajson['data'];
+  }
+
+  void cambiarmodo(bool modoclaro) async{
+    SharedPreferences modo = await SharedPreferences.getInstance();
+    modo.setBool('lightmode', modoclaro);
   }
 }

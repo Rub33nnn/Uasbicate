@@ -7,6 +7,7 @@ import 'package:http/http.dart';
 import 'package:uasbicate_mobile_app/src/facultad_tile.dart';
 import 'package:uasbicate_mobile_app/src/map_component.dart';
 import 'package:uasbicate_mobile_app/src/searchBar.dart';
+import 'package:uasbicate_mobile_app/src/theme_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // ignore: must_be_immutable
@@ -89,6 +90,7 @@ class _DetailsPageState extends State<DetailsPage> {
           'UbiUAS',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
+        
         shape: Border(
           bottom: BorderSide(
             color: tema.highlightColor, // Color del borde
@@ -320,6 +322,7 @@ class _DetailsPageState extends State<DetailsPage> {
                                                 maxLines: 2,
                                               ),
                                             ),
+                                          
                                           if (widget.datoPiso != null)
                                             SizedBox(
                                               width:
@@ -330,6 +333,26 @@ class _DetailsPageState extends State<DetailsPage> {
                                               child: Text(
                                                 textAlign: TextAlign.start,
                                                 'Piso ${widget.datoPiso + 1 ?? ''} ',
+                                                style: TextStyle(
+                                                  color: tema.hoverColor,
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                                overflow: TextOverflow.ellipsis,
+                                                maxLines: 2,
+                                              ),
+                                            ),
+
+                                          if (widget.datoHorario == null)
+                                          SizedBox(
+                                              width:
+                                                  MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  1,
+                                              child: Text(
+                                                textAlign: TextAlign.start,
+                                                widget.datosdescr ?? '',
                                                 style: TextStyle(
                                                   color: tema.hoverColor,
                                                   fontSize: 15,
@@ -506,7 +529,7 @@ class _DetailsPageState extends State<DetailsPage> {
     }
     setState(() {
       widget.datosName = showData["nombre"];
-      widget.datosImage = showData["imagen_url"] ?? showData["imagen_url"];
+      widget.datosImage = showData["imagen_url"] ?? showData["imagen_url"] ?? widget.datosImage;
       widget.datosDom = showData["domicilio"];
       widget.datoEncargado = showData["encargado"];
       widget.datoHorario = showData["horarios"];
