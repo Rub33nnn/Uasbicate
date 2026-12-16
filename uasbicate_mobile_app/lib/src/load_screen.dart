@@ -33,6 +33,7 @@ class LoadScreen extends StatefulWidget {
   State<LoadScreen> createState() => _LoadScreenState();
 }
 
+//TODO Añade algo para que la app no arranque si no estás conectado a internet
 class _LoadScreenState extends State<LoadScreen> {
   final colores = ColoresApp();
   @override

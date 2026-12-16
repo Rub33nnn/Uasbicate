@@ -6,7 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 
 class Searchbarra extends StatefulWidget {
-  const Searchbarra({super.key});
+  const Searchbarra({
+    super.key, 
+    required this.onTap,
+    required this.idfiltro
+  });
+
+  final ValueChanged<dynamic> onTap;
+  final String idfiltro;
+  
 
   @override
   State<Searchbarra> createState() => _SearchbarState();
@@ -25,7 +33,7 @@ class _SearchbarState extends State<Searchbarra> {
     _searchController.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
@@ -100,8 +108,14 @@ class _SearchbarState extends State<Searchbarra> {
                 return Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    onTap: (){
-                      buscarElemento(resultados[index]);
+                    onTap: () async {
+                      var showData = await buscarElemento(resultados[index]);
+                      widget.onTap(showData);
+                      _searchController.clear();
+                      _debounce?.cancel();
+                      setState(() {
+                        resultados = [];
+                      });
                     },
                     splashColor: Colors.blue.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(12),
@@ -147,7 +161,7 @@ class _SearchbarState extends State<Searchbarra> {
       cargando = true;
     });
     try {
-      final url = 'https://uasbicate-back.onrender.com/api/v1/busqueda?page=1&limit=20&q=$busqueda';
+      final url = 'https://uasbicate-back.onrender.com/api/v1/busqueda?page=1&limit=20&q=$busqueda&unidad_regional_id=${widget.idfiltro}';
       final respuesta = await get(Uri.parse(url));
 
       if(respuesta.statusCode != 200){
@@ -176,7 +190,7 @@ class _SearchbarState extends State<Searchbarra> {
     }
   }
 
-  void buscarElemento(dynamic elemento) async{
+  dynamic buscarElemento(dynamic elemento) async{
     final entidad = elemento['entidad'];
     final id = elemento['id'];
 
@@ -186,6 +200,8 @@ class _SearchbarState extends State<Searchbarra> {
     final _respuestajson = json.decode(respuesta.body);
 
     print(_respuestajson['data']);
+
+    return _respuestajson['data'];
    
   }
 
